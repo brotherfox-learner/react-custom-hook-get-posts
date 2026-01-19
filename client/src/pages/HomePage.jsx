@@ -1,16 +1,16 @@
 import { useNavigate } from "react-router-dom";
-import useFetchingData from "../้hooks/fetchingData";
-
+import useFetchingData from "../้hooks/useFetchingData";
+import useHandleForm from "../้hooks/useHandleForm";
 function HomePage() {
   const navigate = useNavigate();
-
   const { posts, isError, isLoading } = useFetchingData();
+  const { handleDelete } = useHandleForm();
 
   return (
     <div>
       <div className="app-wrapper">
         <h1 className="app-title">Posts</h1>
-        <button>Create Post</button>
+        <button onClick={() => navigate("/post/create")}>Create Post</button>
       </div>
       <div className="board">
         {posts.map((post) => {
@@ -27,7 +27,7 @@ function HomePage() {
                 <button onClick={() => navigate(`/post/edit/${post.id}`)} className="edit-button">Edit post</button>
               </div>
 
-              <button className="delete-button">x</button>
+              <button className="delete-button" onClick={() => handleDelete(post.id)}>x</button>
             </div>
           );
         })}

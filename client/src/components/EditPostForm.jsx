@@ -1,6 +1,12 @@
+import useHandleForm from "../้hooks/useHandleForm";
+import { useParams } from "react-router-dom";
+
 function EditPostForm() {
+  const { id } = useParams();
+  const { formData, handleChange, handleSubmit } = useHandleForm(id);
+
   return (
-    <form className="post-form">
+    <form className="post-form" onSubmit={handleSubmit}>
       <h1>Edit Post Form</h1>
       <div className="input-container">
         <label>
@@ -10,7 +16,8 @@ function EditPostForm() {
             name="title"
             type="text"
             placeholder="Enter title here"
-            onChange={() => {}}
+            onChange={handleChange}
+            value={formData.title}
           />
         </label>
       </div>
@@ -22,7 +29,8 @@ function EditPostForm() {
             name="content"
             type="text"
             placeholder="Enter content here"
-            onChange={() => {}}
+            onChange={handleChange}
+            value={formData.content}
             rows={4}
             cols={30}
           />

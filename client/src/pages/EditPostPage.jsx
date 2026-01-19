@@ -1,5 +1,6 @@
 import EditPostForm from "../components/EditPostForm";
 import { useNavigate } from "react-router-dom";
+
 function EditPostPage() {
   const navigate = useNavigate();
   return (

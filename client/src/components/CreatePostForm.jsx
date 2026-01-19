@@ -1,6 +1,8 @@
+import useHandleForm from "../้hooks/useHandleForm";
 function CreatePostForm() {
+  const { formData, handleCreate, handleChange } = useHandleForm();
   return (
-    <form className="post-form">
+    <form className="post-form" onSubmit={handleCreate}>
       <h1>Create Post Form</h1>
       <div className="input-container">
         <label>
@@ -10,7 +12,8 @@ function CreatePostForm() {
             name="title"
             type="text"
             placeholder="Enter title here"
-            onChange={() => {}}
+            value={formData.title}
+            onChange={handleChange}
           />
         </label>
       </div>
@@ -22,7 +25,8 @@ function CreatePostForm() {
             name="content"
             type="text"
             placeholder="Enter content here"
-            onChange={() => {}}
+            value={formData.content}
+            onChange={handleChange}
             rows={4}
             cols={30}
           />
